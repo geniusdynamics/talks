@@ -23,10 +23,14 @@ MMU DevOps Meetup | March 2026
 
 # Agenda
 
+<v-clicks>
+
 - Phase 1: Initial VPS Hardening (The Host Layer)
-- Phase 2: Docker Infrastructure Security
+- Phase 2: Docker/Podman Infrastructure Security
 - Phase 3: DevOps and CI/CD Workflows
 - Phase 4: Observability and Monitoring
+
+</v-clicks>
 
 ---
 
@@ -42,14 +46,23 @@ layout: section
 
 **When deploying a VPS (Contabo, Hetzner, DigitalOcean, etc.):**
 
+<v-clicks>
+
 - Initial setup is the most vulnerable period
 - Network DDoS protection is provided (if available)
 - **User is entirely responsible for internal OS security**
 
+</v-clicks>
+
 **Common Attack Vectors:**
+
+<v-clicks>
+
 - Port 22 constantly scanned
 - Default root passwords exploited
 - Unpatched vulnerabilities exposed
+
+</v-clicks>
 
 ---
 
@@ -187,10 +200,14 @@ layout: section
 
 ## Key Principles:
 
+<v-clicks>
+
 1. **Minimal Base Images** - alpine, distroless, or scratch
 2. **Pin Versions** - Never use `:latest` tag
 3. **Multi-Stage Builds** - Build tools stay out of production
 4. **Non-Root Users** - Never run as root inside containers
+
+</v-clicks>
 
 ---
 
@@ -242,7 +259,28 @@ CMD ["node", "index.js"]
 
 ---
 
+# Shared Responsibility Model
+
+**Understanding Cloud Security Boundaries**
+
+| Component | Provider Responsibility | Customer Responsibility |
+|-----------|------------------------|------------------------|
+| Physical Data Center Security | Always | Never |
+| Hardware and Infrastructure | Always | Never |
+| Virtualization Layer / Hypervisor | Always | Never |
+| Guest Operating System & Patching | No (in IaaS) | Yes (in IaaS) |
+| Application Logic & Code | Never | Always |
+| Identity & Access Management (IAM) | Provides Framework | Configures & Manages |
+| Customer Data & Encryption | Never | Always |
+| Network Traffic (Security Groups) | Provides Infrastructure | Configures Rules |
+
+**Key Insight:** Moving to containers shifts more responsibility to you - securing the container runtime, images, and orchestration is now your job.
+
+---
+
 # Rootless Containers & Runtime Security
+
+## Docker Rootless Mode
 
 ```bash
 # Install Docker in rootless mode
@@ -258,7 +296,32 @@ docker run -d \
   myapp:latest
 ```
 
-**Runtime Security Options:**
+<v-click>
+
+## Podman - Native Rootless Container Engine
+
+**Podman** is a drop-in Docker replacement that runs rootless by default - no daemon required!
+
+```bash
+# Install Podman (available in most distros)
+sudo apt install podman -y
+
+# Run rootless by default (no special setup needed)
+podman run -d --read-only --user node myapp:latest
+
+# Or run as a service (systemd)
+sudo podman system generate systemd --name app > /etc/systemd/system/app.service
+```
+
+**Podman Advantages:**
+- Runs rootless by default - no daemon overhead
+- Pod-compatible with Kubernetes
+- Full Docker CLI compatibility
+- Better security posture (no privileged daemon)
+
+</v-click>
+
+**Runtime Security Options (apply to both):**
 | Flag | Purpose |
 |------|---------|
 | `--read-only` | Prevent filesystem modifications |
@@ -412,12 +475,17 @@ curl -fsSL https://get.netdata.cloud/kickstart.sh | sh
 ```
 
 **What Netdata monitors:**
+
+<v-clicks>
+
 - CPU usage and per-core stats
 - RAM and swap utilization
 - Network traffic and bandwidth
 - Disk I/O and space
 - Docker container metrics
 - Nginx/Apache statistics
+
+</v-clicks>
 
 **Access:** `http://your-vps:19999`
 
@@ -438,10 +506,15 @@ docker run -d \
 ```
 
 **Features:**
+
+<v-clicks>
+
 - Status page for your services
 - Alerts via Slack, Discord, Telegram, Email
 - Heartbeat monitoring (SSL, HTTP, TCP, DNS)
 - Multi-location checks
+
+</v-clicks>
 
 **Access:** `http://your-vps:3001`
 
@@ -449,12 +522,14 @@ docker run -d \
 
 # Complete Stack Overview
 
+<v-clicks>
+
 **Phase 1: VPS Hardening**
 - UFW Firewall (Default Deny)
 - Fail2Ban (Intrusion Prevention)
 - Unattended-Upgrades (Auto-Patching)
 
-**Phase 2: Docker Security**
+**Phase 2: Docker/Podman Security**
 - Minimal base images
 - Rootless containers
 - Trivy/Grype scanning
@@ -468,6 +543,8 @@ docker run -d \
 - Netdata (metrics)
 - Uptime Kuma (status)
 
+</v-clicks>
+
 ---
 v
 layout: section
@@ -479,10 +556,14 @@ class: text-center
 
 # Key Takeaways
 
+<v-clicks>
+
 1. **Host Layer:** UFW default-deny, Fail2Ban, auto-patching
 2. **Container Security:** Minimal images, non-root users, vulnerability scanning
 3. **CI/CD:** GitHub Actions with SSH secrets, deploy keys
 4. **Monitoring:** Netdata + Uptime Kuma for full visibility
+
+</v-clicks>
 
 ---
 
@@ -504,13 +585,18 @@ layout: quote
 - Uptime Kuma (monitoring)
 
 **Implementation Checklist:**
+
+<v-clicks>
+
 - [ ] SSH key-only authentication
 - [ ] UFW default-deny policy
 - [ ] Fail2Ban configured
-- [ ] Docker non-root containers
+- [ ] Docker/Podman non-root containers
 - [ ] Trivy in CI/CD pipeline
 - [ ] Netdata deployment
 - [ ] Uptime Kuma status page
+
+</v-clicks>
 
 ---
 
