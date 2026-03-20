@@ -11,17 +11,28 @@ transition: slide-left
 duration: 45min
 ---
 
-layout: cover
-
 # Hardening the VPS Stack
+
+<div v-motion :initial="{ opacity: 0, y: 50 }" :enter="{ opacity: 1, y: 0, transition: { duration: 500 } }">
 
 **Docker Security & DevOps Workflows for Standard VPS**
 
+</div>
+
+<div v-motion :initial="{ opacity: 0 }" :enter="{ opacity: 1, transition: { delay: 300, duration: 500 } }">
+
 MMU DevOps Meetup | March 2026
 
+</div>
+
+<div v-motion :initial="{ opacity: 0 }" :enter="{ opacity: 1, transition: { delay: 400, duration: 500 } }">
+Presentation By: Kemboi Elvis
+</div>
 ---
 
 # Agenda
+
+<div v-motion :initial="{ opacity: 0, x: -50 }" :enter="{ opacity: 1, x: 0, transition: { stagger: 150 } }">
 
 <v-clicks>
 
@@ -32,19 +43,43 @@ MMU DevOps Meetup | March 2026
 
 </v-clicks>
 
+</div>
+
+---
+layout: section
+---
+# Delineating Security "of" and "in" the Cloud
 ---
 
-layout: section
+**Understanding Cloud Security Boundaries**
+| **Cloud Component**                   | **Provider Responsibility** | **Customer Responsibility** |
+|-----------------------------------------|-------------------------|-------------------------|
+| Physical Data Center Security           | Always                  | Never                   |
+| Hardware and Infrastructure             | Always                  | Never                   |
+| Virtualization Layer / Hypervisor       | Always                  | Never                   |
+| Guest Operating System & Patching       | No (in IaaS)            | Yes (in IaaS)           |
+| Application Logic & Code                | Never                   | Always                  |
+| Identity & Access Management (IAM)      | Provides Framework      | Configures & Manages    |
+| Customer Data & Encryption              | Never                   | Always                  |
+| Network Traffic (Security Groups)       | Provides Infrastructure | Configures Rules        |
 
+
+---
+layout: section
+---
 # Phase 1
 
+<div v-motion :initial="{ opacity: 0, y: 30 }" :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }">
+
 ## Initial VPS Hardening (The Host Layer)
+
+</div>
 
 ---
 
 # The Vulnerable First Minutes
 
-**When deploying a VPS (Contabo, Hetzner, DigitalOcean, etc.):**
+**When deploying a VPS :**
 
 <v-clicks>
 
@@ -94,7 +129,7 @@ sudo systemctl restart sshd
 
 </div>
 
-<div>
+<div class="overflow-y-auto max-h-[400px]">
 
 ## Key SSH Settings
 
@@ -185,12 +220,15 @@ Unattended-Upgrade::Automatic-Reboot-Time "03:00";
 **Schedule reboots at quiet times (e.g., 3 AM).**
 
 ---
-
 layout: section
-
+---
 # Phase 2
 
+<div v-motion :initial="{ opacity: 0, y: 30 }" :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }">
+
 ## Docker Infrastructure Security
+
+</div>
 
 ---
 
@@ -215,7 +253,7 @@ layout: section
 
 <div class="grid grid-cols-2 gap-4">
 
-<div>
+<div class="overflow-y-auto max-h-[420px]">
 
 ## Vulnerable Dockerfile
 
@@ -235,7 +273,7 @@ CMD ["bash"]
 
 </div>
 
-<div>
+<div class="overflow-y-auto max-h-[420px]">
 
 ## Hardened Dockerfile
 
@@ -254,33 +292,16 @@ CMD ["node", "index.js"]
 ```
 
 </div>
-
 </div>
 
----
-
-# Shared Responsibility Model
-
-**Understanding Cloud Security Boundaries**
-
-| Component | Provider Responsibility | Customer Responsibility |
-|-----------|------------------------|------------------------|
-| Physical Data Center Security | Always | Never |
-| Hardware and Infrastructure | Always | Never |
-| Virtualization Layer / Hypervisor | Always | Never |
-| Guest Operating System & Patching | No (in IaaS) | Yes (in IaaS) |
-| Application Logic & Code | Never | Always |
-| Identity & Access Management (IAM) | Provides Framework | Configures & Manages |
-| Customer Data & Encryption | Never | Always |
-| Network Traffic (Security Groups) | Provides Infrastructure | Configures Rules |
-
 **Key Insight:** Moving to containers shifts more responsibility to you - securing the container runtime, images, and orchestration is now your job.
-
 ---
 
 # Rootless Containers & Runtime Security
 
 ## Docker Rootless Mode
+
+<div class="overflow-y-auto max-h-[280px]">
 
 ```bash
 # Install Docker in rootless mode
@@ -296,11 +317,14 @@ docker run -d \
   myapp:latest
 ```
 
-<v-click>
+</div>
+---
 
 ## Podman - Native Rootless Container Engine
 
 **Podman** is a drop-in Docker replacement that runs rootless by default - no daemon required!
+
+<div class="overflow-y-auto max-h-[200px]">
 
 ```bash
 # Install Podman (available in most distros)
@@ -313,16 +337,24 @@ podman run -d --read-only --user node myapp:latest
 sudo podman system generate systemd --name app > /etc/systemd/system/app.service
 ```
 
-**Podman Advantages:**
+
+
+</div>
+---
+canvasWidth: 1000
+---
+
+## Podman Advantages
 - Runs rootless by default - no daemon overhead
 - Pod-compatible with Kubernetes
 - Full Docker CLI compatibility
 - Better security posture (no privileged daemon)
 
-</v-click>
+---
 
-**Runtime Security Options (apply to both):**
-| Flag | Purpose |
+## Runtime Security Options :
+
+| **Flag** | **Purpose** |
 |------|---------|
 | `--read-only` | Prevent filesystem modifications |
 | `--user node` | Run as non-root |
@@ -346,30 +378,25 @@ trivy image myapp:latest
 trivy image --severity HIGH,CRITICAL myapp:latest
 ```
 
-**Grype** - Fast SBOM-first scanner
-
-```bash
-# Install Grype
-curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh
-
-# Scan and generate SBOM
-grype myapp:latest
-```
 
 ---
-
 layout: section
-
+---
 # Phase 3
+
+<div v-motion :initial="{ opacity: 0, y: 30 }" :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }">
 
 ## DevOps and CI/CD Workflows
 
----
+</div>
 
+---
+canvasHeight: 400
+---
 # Zero-Touch Deployment with GitHub Actions
 
 **Automate deployments on every push to main**
-
+<div class="overflow-y-auto max-h-[300px]">
 ```yaml
 # .github/workflows/deploy.yml
 name: Deploy to VPS
@@ -395,7 +422,7 @@ jobs:
             docker compose pull
             docker compose up -d
 ```
-
+</div>
 ---
 
 # Securing Your CI/CD Pipeline
@@ -423,6 +450,8 @@ ssh-keygen -t ed25519 -f deploy_key -N ""
 ---
 
 # Docker Compose for Production
+
+<div class="overflow-y-auto max-h-[400px]">
 
 ```yaml
 # docker-compose.prod.yml
@@ -455,13 +484,19 @@ services:
       - app
 ```
 
----
+</div>
 
+---
 layout: section
+---
 
 # Phase 4
 
+<div v-motion :initial="{ opacity: 0, y: 30 }" :enter="{ opacity: 1, y: 0, transition: { duration: 400 } }">
+
 ## Observability and Monitoring
+
+</div>
 
 ---
 
@@ -522,6 +557,8 @@ docker run -d \
 
 # Complete Stack Overview
 
+<div class="overflow-y-auto max-h-[400px]">
+
 <v-clicks>
 
 **Phase 1: VPS Hardening**
@@ -545,16 +582,16 @@ docker run -d \
 
 </v-clicks>
 
----
-v
-layout: section
+</div>
 
 ---
-
 layout: center
 class: text-center
+---
 
 # Key Takeaways
+
+<div v-motion :initial="{ opacity: 0, scale: 0.8 }" :enter="{ opacity: 1, scale: 1, transition: { stagger: 200 } }">
 
 <v-clicks>
 
@@ -565,44 +602,67 @@ class: text-center
 
 </v-clicks>
 
+</div>
+
+---
+layout: quote
 ---
 
-layout: quote
+<div v-motion :initial="{ opacity: 0, scale: 0.9 }" :enter="{ opacity: 1, scale: 1, transition: { duration: 600 } }">
 
 # "Security is not a product, but a process. It's not an add-on, but a foundation."
+
+</div>
 
 ---
 
 # Resources
 
+<div class="grid grid-cols-2 gap-4">
+
+<div v-motion :initial="{ opacity: 0, x: -30 }" :enter="{ opacity: 1, x: 0, delay: 100 }">
+
 **Learning:**
 - Docker Security Best Practices
 - OWASP Top 10
+</div>
+
+<div v-motion :initial="{ opacity: 0, x: 30 }" :enter="{ opacity: 1, x: 0, delay: 200 }">
 
 **Tools:**
 - Trivy & Grype (scanning)
 - Netdata (metrics)
 - Uptime Kuma (monitoring)
 
+</div>
+
+</div>
+
+<v-click>
+
 **Implementation Checklist:**
+</v-click>
 
 <v-clicks>
 
-- [ ] SSH key-only authentication
-- [ ] UFW default-deny policy
-- [ ] Fail2Ban configured
-- [ ] Docker/Podman non-root containers
-- [ ] Trivy in CI/CD pipeline
-- [ ] Netdata deployment
-- [ ] Uptime Kuma status page
+- [x] SSH key-only authentication
+- [x] UFW default-deny policy
+- [x] Fail2Ban configured
+- [x] Docker/Podman non-root containers
+- [x] Trivy in CI/CD pipeline
+- [x] Netdata deployment
+- [x] Uptime Kuma status page
 
 </v-clicks>
 
 ---
-
 layout: center
 class: text-center
+---
+<div v-motion :initial="{ opacity: 0, scale: 0.5 }" :enter="{ opacity: 1, scale: 1, transition: { duration: 500 } }">
 
 # Thank You
+
+</div>
 
 
