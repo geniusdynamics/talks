@@ -1,663 +1,522 @@
 ---
-# try also 'default' to start simple
 theme: bricks
-# random image from a curated Unsplash collection by Anthony
-# like them? see https://unsplash.com/collections/94734566/slidev
-background: https://cover.sli.dev
-# some information about your slides (markdown enabled)
-title: Welcome to Slidev
+background: https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=1920&q=80
+title: "Hardening the VPS Stack"
 info: |
-  ## Slidev Starter Template
-  Presentation slides for developers.
-
-  Learn more at [Sli.dev](https://sli.dev)
-# apply UnoCSS classes to the current slide
-class: text-center
-# https://sli.dev/features/drawing
+  Docker Security & DevOps Workflows for Standard VPS
+  MMU DevOps Meetup - 21st March 2026
 drawings:
   persist: false
-# slide transition: https://sli.dev/guide/animations.html#slide-transitions
 transition: slide-left
-# enable Comark Syntax: https://comark.dev/syntax/markdown
-comark: true
-# duration of the presentation
-duration: 35min
+duration: 45min
 ---
 
-# Welcome to Slidev
+layout: cover
 
-Presentation slides for developers
+# Hardening the VPS Stack
 
-<div @click="$slidev.nav.next" class="mt-12 py-1" hover:bg="white op-10">
-  Press Space for next page <carbon:arrow-right />
-</div>
+**Docker Security & DevOps Workflows for Standard VPS**
 
-<div class="abs-br m-6 text-xl">
-  <button @click="$slidev.nav.openInEditor()" title="Open in Editor" class="slidev-icon-btn">
-    <carbon:edit />
-  </button>
-  <a href="https://github.com/slidevjs/slidev" target="_blank" class="slidev-icon-btn">
-    <carbon:logo-github />
-  </a>
-</div>
-
-<!--
-The last comment block of each slide will be treated as slide notes. It will be visible and editable in Presenter Mode along with the slide. [Read more in the docs](https://sli.dev/guide/syntax.html#notes)
--->
+MMU DevOps Meetup | March 2026
 
 ---
 
-## transition: fade-out
+# Agenda
 
-# What is Slidev?
-
-Slidev is a slides maker and presenter designed for developers, consist of the following features
-
-- 📝 **Text-based** - focus on the content with Markdown, and then style them later
-- 🎨 **Themable** - themes can be shared and re-used as npm packages
-- 🧑‍💻 **Developer Friendly** - code highlighting, live coding with autocompletion
-- 🤹 **Interactive** - embed Vue components to enhance your expressions
-- 🎥 **Recording** - built-in recording and camera view
-- 📤 **Portable** - export to PDF, PPTX, PNGs, or even a hostable SPA
-- 🛠 **Hackable** - virtually anything that's possible on a webpage is possible in Slidev
-  <br>
-  <br>
-
-Read more about [Why Slidev?](https://sli.dev/guide/why)
-
-<!--
-You can have `style` tag in markdown to override the style for the current page.
-Learn more: https://sli.dev/features/slide-scope-style
--->
-
-<style>
-h1 {
-  background-color: #2B90B6;
-  background-image: linear-gradient(45deg, #4EC5D4 10%, #146b8c 20%);
-  background-size: 100%;
-  -webkit-background-clip: text;
-  -moz-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  -moz-text-fill-color: transparent;
-}
-</style>
-
-<!--
-Here is another comment.
--->
+- Phase 1: Initial VPS Hardening (The Host Layer)
+- Phase 2: Docker Infrastructure Security
+- Phase 3: DevOps and CI/CD Workflows
+- Phase 4: Observability and Monitoring
 
 ---
 
-transition: slide-up
-level: 2
+layout: section
+
+# Phase 1
+
+## Initial VPS Hardening (The Host Layer)
 
 ---
 
-# Navigation
+# The Vulnerable First Minutes
 
-Hover on the bottom-left corner to see the navigation's controls panel, [learn more](https://sli.dev/guide/ui#navigation-bar)
+**When deploying a VPS (Contabo, Hetzner, DigitalOcean, etc.):**
 
-## Keyboard Shortcuts
+- Initial setup is the most vulnerable period
+- Network DDoS protection is provided (if available)
+- **User is entirely responsible for internal OS security**
 
-|                                                    |                             |
-| -------------------------------------------------- | --------------------------- |
-| <kbd>right</kbd> / <kbd>space</kbd>                | next animation or slide     |
-| <kbd>left</kbd> / <kbd>shift</kbd><kbd>space</kbd> | previous animation or slide |
-| <kbd>up</kbd>                                      | previous slide              |
-| <kbd>down</kbd>                                    | next slide                  |
-
-<!-- https://sli.dev/guide/animations.html#click-animation -->
-
-<img
-  v-click
-  class="absolute -bottom-9 -left-7 w-80 opacity-50"
-  src="https://sli.dev/assets/arrow-bottom-left.svg"
-  alt=""
-/>
-
-<p v-after class="absolute bottom-23 left-45 opacity-30 transform -rotate-10">Here!</p>
+**Common Attack Vectors:**
+- Port 22 constantly scanned
+- Default root passwords exploited
+- Unpatched vulnerabilities exposed
 
 ---
 
-layout: two-cols
-layoutClass: gap-16
+# SSH Hardening Checklist
 
----
+<div class="grid grid-cols-2 gap-4">
 
-# Table of contents
-
-You can use the `Toc` component to generate a table of contents for your slides:
-
-```html
-<Toc minDepth="1" maxDepth="1" />
-```
-
-The title will be inferred from your slide content, or you can override it with `title` and `level` in your frontmatter.
-
-::right::
-
-<Toc text-sm minDepth="1" maxDepth="2" />
-
----
-
-layout: image-right
-image: <https://cover.sli.dev>
-
----
-
-# Code
-
-Use code snippets and get the highlighting directly, and even types hover!
-
-```ts [filename-example.ts] {all|4|6|6-7|9|all} twoslash
-// TwoSlash enables TypeScript hover information
-// and errors in markdown code blocks
-// More at https://shiki.style/packages/twoslash
-import { computed, ref } from "vue";
-
-const count = ref(0);
-const doubled = computed(() => count.value * 2);
-
-doubled.value = 2;
-```
-
-<arrow v-click="[4, 5]" x1="350" y1="310" x2="195" y2="342" color="#953" width="2" arrowSize="1" />
-
-<!-- This allow you to embed external code blocks -->
-
-<<< @/snippets/external.ts#snippet
-
-<!-- Footer -->
-
-[Learn more](https://sli.dev/features/line-highlighting)
-
-<!-- Inline style -->
-<style>
-.footnotes-sep {
-  @apply mt-5 opacity-10;
-}
-.footnotes {
-  @apply text-sm opacity-75;
-}
-.footnote-backref {
-  display: none;
-}
-</style>
-
-<!--
-Notes can also sync with clicks
-
-[click] This will be highlighted after the first click
-
-[click] Highlighted with `count = ref(0)`
-
-[click:3] Last click (skip two clicks)
--->
-
----
-
-## level: 2
-
-# Shiki Magic Move
-
-Powered by [shiki-magic-move](https://shiki-magic-move.netlify.app/), Slidev supports animations across multiple code snippets.
-
-Add multiple code blocks and wrap them with <code>````md magic-move</code> (four backticks) to enable the magic move. For example:
-
-````md magic-move {lines: true}
-```ts {*|2|*}
-// step 1
-const author = reactive({
-  name: "John Doe",
-  books: [
-    "Vue 2 - Advanced Guide",
-    "Vue 3 - Basic Guide",
-    "Vue 4 - The Mystery",
-  ],
-});
-```
-
-```ts {*|1-2|3-4|3-4,8}
-// step 2
-export default {
-  data() {
-    return {
-      author: {
-        name: "John Doe",
-        books: [
-          "Vue 2 - Advanced Guide",
-          "Vue 3 - Basic Guide",
-          "Vue 4 - The Mystery",
-        ],
-      },
-    };
-  },
-};
-```
-
-```ts
-// step 3
-export default {
-  data: () => ({
-    author: {
-      name: "John Doe",
-      books: [
-        "Vue 2 - Advanced Guide",
-        "Vue 3 - Basic Guide",
-        "Vue 4 - The Mystery",
-      ],
-    },
-  }),
-};
-```
-
-Non-code blocks are ignored.
-
-```vue
-<!-- step 4 -->
-<script setup>
-const author = {
-  name: "John Doe",
-  books: [
-    "Vue 2 - Advanced Guide",
-    "Vue 3 - Basic Guide",
-    "Vue 4 - The Mystery",
-  ],
-};
-</script>
-```
-````
-
----
-
-# Components
-
-<div grid="~ cols-2 gap-4">
 <div>
 
-You can use Vue components directly inside your slides.
+```bash
+# 1. Generate Ed25519 SSH key
+ssh-keygen -t ed25519 -C "your_email@example.com"
 
-We have provided a few built-in components like `<Tweet/>` and `<Youtube/>` that you can use directly. And adding your custom components is also super easy.
+# 2. Copy key to server
+ssh-copy-id -i ~/.ssh/id_ed25519.pub -p 52231 user@server
 
-```html
-<Counter :count="10" />
+# 3. Disable password authentication
+sudo sed -i 's/PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config
+
+# 4. Disable root login
+sudo sed -i 's/PermitRootLogin yes/PermitRootLogin no/' /etc/ssh/sshd_config
+
+# 5. Change default port
+sudo sed -i 's/#Port 22/Port 52231/' /etc/ssh/sshd_config
+
+# 6. Restart SSH
+sudo systemctl restart sshd
 ```
 
-<!-- ./components/Counter.vue -->
-<Counter :count="10" m="t-4" />
-
-Check out [the guides](https://sli.dev/builtin/components.html) for more.
-
 </div>
+
 <div>
 
-```html
-<Tweet id="1390115482657726468" />
-```
+## Key SSH Settings
 
-<Tweet id="1390115482657726468" scale="0.65" />
+| Parameter | Value | Purpose |
+|-----------|-------|---------|
+| PermitRootLogin | no | Force sudo usage |
+| PasswordAuthentication | no | Key-only access |
+| Port | 52231 | Filter automated scanners |
+| MaxAuthTries | 3 | Limit brute force |
 
 </div>
-</div>
 
-<!--
-Presenter note with **bold**, *italic*, and ~~striked~~ text.
-
-Also, HTML elements are valid:
-<div class="flex w-full">
-  <span style="flex-grow: 1;">Left content</span>
-  <span>Right content</span>
 </div>
--->
 
 ---
 
-## class: px-20
+# Network Defense with UFW
 
-# Themes
+**"Default-Deny" Policy - The Security Baseline**
 
-Slidev comes with powerful theming support. Themes can provide styles, layouts, components, or even configurations for tools. Switching between themes by just **one edit** in your frontmatter:
+```bash
+# Set default policies
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
 
-<div grid="~ cols-2 gap-2" m="t-2">
+# Allow essential ports only
+sudo ufw allow 52231/tcp   # SSH (custom port)
+sudo ufw allow 80/tcp      # HTTP
+sudo ufw allow 443/tcp     # HTTPS
+
+# Enable firewall
+sudo ufw enable
+
+# Verify configuration
+sudo ufw status verbose
+```
+
+---
+
+# Automated Intrusion Prevention with Fail2Ban
+
+```bash
+# Install Fail2Ban
+sudo apt update && sudo apt install fail2ban -y
+
+# Configure jail.local
+sudo tee /etc/fail2ban/jail.local << EOF
+[DEFAULT]
+bantime  = 1h
+findtime = 10m
+maxretry = 3
+ignoreip = 127.0.0.1/8
+
+[sshd]
+enabled  = true
+port     = 52231
+maxretry = 3
+EOF
+
+# Restart service
+sudo systemctl enable fail2ban
+sudo systemctl restart fail2ban
+```
+
+**Fail2Ban automatically bans IPs after failed login attempts.**
+
+---
+
+# Auto-Patching with Unattended-Upgrades
+
+```bash
+# Install unattended-upgrades
+sudo apt install unattended-upgrades -y
+sudo dpkg-reconfigure -plow unattended-upgrades
+```
+
+```bash
+# /etc/apt/apt.conf.d/50unattended-upgrades
+Unattended-Upgrade::Allowed-Origins {
+    "${distro_id}:${distro_codename}-security";
+};
+
+# Auto-reboot for kernel updates
+Unattended-Upgrade::Automatic-Reboot "true";
+Unattended-Upgrade::Automatic-Reboot-Time "03:00";
+```
+
+**Schedule reboots at quiet times (e.g., 3 AM).**
+
+---
+
+layout: section
+
+# Phase 2
+
+## Docker Infrastructure Security
+
+---
+
+# Securing Docker Images
+
+**The security of a container is only as strong as its base image.**
+
+## Key Principles:
+
+1. **Minimal Base Images** - alpine, distroless, or scratch
+2. **Pin Versions** - Never use `:latest` tag
+3. **Multi-Stage Builds** - Build tools stay out of production
+4. **Non-Root Users** - Never run as root inside containers
+
+---
+
+# Vulnerable vs Hardened Dockerfile
+
+<div class="grid grid-cols-2 gap-4">
+
+<div>
+
+## Vulnerable Dockerfile
+
+```dockerfile
+FROM ubuntu:latest
+RUN apt-get update && apt-get install -y curl wget
+USER root
+COPY . /app
+CMD ["bash"]
+```
+
+**Problems:**
+- Large attack surface
+- :latest tag unpredictable
+- Running as root
+- Build tools in production
+
+</div>
+
+<div>
+
+## Hardened Dockerfile
+
+```dockerfile
+FROM node:20-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci --only=production
+
+FROM node:20-alpine
+RUN addgroup -S app && adduser -S app -G app
+WORKDIR /app
+COPY --from=builder --chown=app:app /app .
+USER app
+CMD ["node", "index.js"]
+```
+
+</div>
+
+</div>
+
+---
+
+# Rootless Containers & Runtime Security
+
+```bash
+# Install Docker in rootless mode
+curl -fsSL https://get.docker.com/rootless | sh
+
+# Run container with security options
+docker run -d \
+  --read-only \
+  --user node \
+  --security-opt=no-new-privileges \
+  --cap-drop ALL \
+  --tmpfs /tmp:rw,noexec,size=64m \
+  myapp:latest
+```
+
+**Runtime Security Options:**
+| Flag | Purpose |
+|------|---------|
+| `--read-only` | Prevent filesystem modifications |
+| `--user node` | Run as non-root |
+| `--cap-drop ALL` | Drop all Linux capabilities |
+| `--security-opt=no-new-privileges` | Prevent privilege escalation |
+
+---
+
+# Vulnerability Scanning
+
+**Trivy** - Comprehensive vulnerability scanner
+
+```bash
+# Install Trivy
+curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh
+
+# Scan an image
+trivy image myapp:latest
+
+# Scan for critical vulnerabilities only
+trivy image --severity HIGH,CRITICAL myapp:latest
+```
+
+**Grype** - Fast SBOM-first scanner
+
+```bash
+# Install Grype
+curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh
+
+# Scan and generate SBOM
+grype myapp:latest
+```
+
+---
+
+layout: section
+
+# Phase 3
+
+## DevOps and CI/CD Workflows
+
+---
+
+# Zero-Touch Deployment with GitHub Actions
+
+**Automate deployments on every push to main**
 
 ```yaml
----
-theme: default
----
+# .github/workflows/deploy.yml
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /opt/myapp
+            docker compose pull
+            docker compose up -d
 ```
+
+---
+
+# Securing Your CI/CD Pipeline
+
+**GitHub Secrets** - Never hardcode sensitive data
+
+| Secret | Purpose |
+|--------|---------|
+| VPS_HOST | Server IP address |
+| VPS_USER | SSH username |
+| SSH_PRIVATE_KEY | Key for authentication |
+
+**Deploy Keys** - Read-only repository access
+
+```bash
+# Generate deploy key
+ssh-keygen -t ed25519 -f deploy_key -N ""
+
+# Add public key to GitHub repo (read-only)
+# Store private key as GitHub Secret
+```
+
+**Principle:** Limit blast radius if server is compromised
+
+---
+
+# Docker Compose for Production
 
 ```yaml
----
-theme: seriph
----
+# docker-compose.prod.yml
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile.prod
+    image: myapp:latest
+    restart: unless-stopped
+    user: "1000:1000"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:3000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./ssl:/etc/nginx/ssl:ro
+    depends_on:
+      - app
 ```
-
-<img border="rounded" src="https://github.com/slidevjs/themes/blob/main/screenshots/theme-default/01.png?raw=true" alt="">
-
-<img border="rounded" src="https://github.com/slidevjs/themes/blob/main/screenshots/theme-seriph/01.png?raw=true" alt="">
-
-</div>
-
-Read more about [How to use a theme](https://sli.dev/guide/theme-addon#use-theme) and
-check out the [Awesome Themes Gallery](https://sli.dev/resources/theme-gallery).
-
----
-
-# Clicks Animations
-
-You can add `v-click` to elements to add a click animation.
-
-<div v-click>
-
-This shows up when you click the slide:
-
-```html
-<div v-click>This shows up when you click the slide.</div>
-```
-
-</div>
-
-<br>
-
-<v-click>
-
-The <span v-mark.red="3"><code>v-mark</code> directive</span>
-also allows you to add
-<span v-mark.circle.orange="4">inline marks</span>
-, powered by [Rough Notation](https://roughnotation.com/):
-
-```html
-<span v-mark.underline.orange>inline markers</span>
-```
-
-</v-click>
-
-<div mt-20 v-click>
-
-[Learn more](https://sli.dev/guide/animations#click-animation)
-
-</div>
 
 ---
 
-# Motions
+layout: section
 
-Motion animations are powered by [@vueuse/motion](https://motion.vueuse.org/), triggered by `v-motion` directive.
+# Phase 4
 
-```html
-<div
-  v-motion
-  :initial="{ x: -80 }"
-  :enter="{ x: 0 }"
-  :click-3="{ x: 80 }"
-  :leave="{ x: 1000 }"
->
-  Slidev
-</div>
-```
-
-<div class="w-60 relative">
-  <div class="relative w-40 h-40">
-    <img
-      v-motion
-      :initial="{ x: 800, y: -100, scale: 1.5, rotate: -50 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-square.png"
-      alt=""
-    />
-    <img
-      v-motion
-      :initial="{ y: 500, x: -100, scale: 2 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-circle.png"
-      alt=""
-    />
-    <img
-      v-motion
-      :initial="{ x: 600, y: 400, scale: 2, rotate: 100 }"
-      :enter="final"
-      class="absolute inset-0"
-      src="https://sli.dev/logo-triangle.png"
-      alt=""
-    />
-  </div>
-
-  <div
-    class="text-5xl absolute top-14 left-40 text-[#2B90B6] -z-1"
-    v-motion
-    :initial="{ x: -80, opacity: 0}"
-    :enter="{ x: 0, opacity: 1, transition: { delay: 2000, duration: 1000 } }">
-    Slidev
-  </div>
-</div>
-
-<!-- vue script setup scripts can be directly used in markdown, and will only affects current page -->
-<script setup lang="ts">
-const final = {
-  x: 0,
-  y: 0,
-  rotate: 0,
-  scale: 1,
-  transition: {
-    type: 'spring',
-    damping: 10,
-    stiffness: 20,
-    mass: 2
-  }
-}
-</script>
-
-<div
-  v-motion
-  :initial="{ x:35, y: 30, opacity: 0}"
-  :enter="{ y: 0, opacity: 1, transition: { delay: 3500 } }">
-
-[Learn more](https://sli.dev/guide/animations.html#motion)
-
-</div>
+## Observability and Monitoring
 
 ---
 
-# $\LaTeX$
+# Real-Time Metrics with Netdata
 
-$\LaTeX$ is supported out-of-box. Powered by [$\KaTeX$](https://katex.org/).
+**Feather-light, per-second metrics for VPS**
 
-<div h-3 />
+```bash
+# Install Netdata
+curl -fsSL https://get.netdata.cloud/kickstart.sh | sh
+```
 
-Inline $\sqrt{3x-1}+(1+x)^2$
+**What Netdata monitors:**
+- CPU usage and per-core stats
+- RAM and swap utilization
+- Network traffic and bandwidth
+- Disk I/O and space
+- Docker container metrics
+- Nginx/Apache statistics
 
-Block
-
-$$
-{1|3|all}
-\begin{aligned}
-\nabla \cdot \vec{E} &= \frac{\rho}{\varepsilon_0} \\
-\nabla \cdot \vec{B} &= 0 \\
-\nabla \times \vec{E} &= -\frac{\partial\vec{B}}{\partial t} \\
-\nabla \times \vec{B} &= \mu_0\vec{J} + \mu_0\varepsilon_0\frac{\partial\vec{E}}{\partial t}
-\end{aligned}
-$$
-
-[Learn more](https://sli.dev/features/latex)
+**Access:** `http://your-vps:19999`
 
 ---
 
-# Diagrams
+# Uptime Monitoring with Uptime Kuma
 
-You can create diagrams / graphs from textual descriptions, directly in your Markdown.
+**Self-hosted status page with alerts**
 
-<div class="grid grid-cols-4 gap-5 pt-4 -mb-6">
-
-```mermaid {scale: 0.5, alt: 'A simple sequence diagram'}
-sequenceDiagram
-    Alice->John: Hello John, how are you?
-    Note over Alice,John: A typical interaction
+```bash
+# Install Uptime Kuma
+docker run -d \
+  --name uptime-kuma \
+  -p 3001:3001 \
+  -v uptime-kuma:/app/data \
+  --restart unless-stopped \
+  louislam/uptime-kuma:latest
 ```
 
-```mermaid {theme: 'neutral', scale: 0.8}
-graph TD
-B[Text] --> C{Decision}
-C -->|One| D[Result 1]
-C -->|Two| E[Result 2]
-```
+**Features:**
+- Status page for your services
+- Alerts via Slack, Discord, Telegram, Email
+- Heartbeat monitoring (SSL, HTTP, TCP, DNS)
+- Multi-location checks
 
-```mermaid
-mindmap
-  root((mindmap))
-    Origins
-      Long history
-      ::icon(fa fa-book)
-      Popularisation
-        British popular psychology author Tony Buzan
-    Research
-      On effectiveness<br/>and features
-      On Automatic creation
-        Uses
-            Creative techniques
-            Strategic planning
-            Argument mapping
-    Tools
-      Pen and paper
-      Mermaid
-```
-
-```plantuml {scale: 0.7}
-@startuml
-
-package "Some Group" {
-  HTTP - [First Component]
-  [Another Component]
-}
-
-node "Other Groups" {
-  FTP - [Second Component]
-  [First Component] --> FTP
-}
-
-cloud {
-  [Example 1]
-}
-
-database "MySql" {
-  folder "This is my folder" {
-    [Folder 3]
-  }
-  frame "Foo" {
-    [Frame 4]
-  }
-}
-
-[Another Component] --> [Example 1]
-[Example 1] --> [Folder 3]
-[Folder 3] --> [Frame 4]
-
-@enduml
-```
-
-</div>
-
-Learn more: [Mermaid Diagrams](https://sli.dev/features/mermaid) and [PlantUML Diagrams](https://sli.dev/features/plantuml)
+**Access:** `http://your-vps:3001`
 
 ---
 
-foo: bar
-dragPos:
-square: 691,32,167,\_,-16
+# Complete Stack Overview
+
+**Phase 1: VPS Hardening**
+- UFW Firewall (Default Deny)
+- Fail2Ban (Intrusion Prevention)
+- Unattended-Upgrades (Auto-Patching)
+
+**Phase 2: Docker Security**
+- Minimal base images
+- Rootless containers
+- Trivy/Grype scanning
+
+**Phase 3: CI/CD Pipeline**
+- GitHub Actions
+- SSH secrets
+- Docker Compose
+
+**Phase 4: Monitoring**
+- Netdata (metrics)
+- Uptime Kuma (status)
 
 ---
-dragPos:
-  square: -50,0,0,0
----
-
-# Draggable Elements
-
-Double-click on the draggable elements to edit their positions.
-
-<br>
-
-###### Directive Usage
-
-```md
-<img v-drag="'square'" src="https://sli.dev/logo.png">
-```
-
-<br>
-
-###### Component Usage
-
-```md
-<v-drag text-3xl>
-  <div class="i-carbon:arrow-up" />
-  Use the `v-drag` component to have a draggable container!
-</v-drag>
-```
-
-<v-drag pos="663,206,261,_,-15">
-  <div text-center text-3xl border border-main rounded>
-    Double-click me!
-  </div>
-</v-drag>
-
-<img v-drag="'square'" src="https://sli.dev/logo.png">
-
-###### Draggable Arrow
-
-```md
-<v-drag-arrow two-way />
-```
-
-<v-drag-arrow pos="67,452,253,46" two-way op70 />
-
----
-
-src: ./pages/imported-slides.md
-hide: false
-
----
-
-
----
-
-# Monaco Editor
-
-Slidev provides built-in Monaco Editor support.
-
-Add `{monaco}` to the code block to turn it into an editor:
-
-```ts {monaco}
-import { ref } from "vue";
-import { emptyArray } from "./external";
-
-const arr = ref(emptyArray(10));
-```
-
-Use `{monaco-run}` to create an editor that can execute the code directly in the slide:
-
-```ts {monaco-run}
-import { version } from "vue";
-import { emptyArray, sayHello } from "./external";
-
-sayHello();
-console.log(`vue ${version}`);
-console.log(
-  emptyArray<number>(10).reduce(
-    (fib) => [...fib, fib.at(-1)! + fib.at(-2)!],
-    [1, 1],
-  ),
-);
-```
+v
+layout: section
 
 ---
 
 layout: center
 class: text-center
 
+# Key Takeaways
+
+1. **Host Layer:** UFW default-deny, Fail2Ban, auto-patching
+2. **Container Security:** Minimal images, non-root users, vulnerability scanning
+3. **CI/CD:** GitHub Actions with SSH secrets, deploy keys
+4. **Monitoring:** Netdata + Uptime Kuma for full visibility
+
 ---
 
-# Learn More
+layout: quote
 
-[Documentation](https://sli.dev) · [GitHub](https://github.com/slidevjs/slidev) · [Showcases](https://sli.dev/resources/showcases)
+# "Security is not a product, but a process. It's not an add-on, but a foundation."
 
-<PoweredBySlidev mt-10 />
+---
+
+# Resources
+
+**Learning:**
+- Docker Security Best Practices
+- OWASP Top 10
+
+**Tools:**
+- Trivy & Grype (scanning)
+- Netdata (metrics)
+- Uptime Kuma (monitoring)
+
+**Implementation Checklist:**
+- [ ] SSH key-only authentication
+- [ ] UFW default-deny policy
+- [ ] Fail2Ban configured
+- [ ] Docker non-root containers
+- [ ] Trivy in CI/CD pipeline
+- [ ] Netdata deployment
+- [ ] Uptime Kuma status page
+
+---
+
+layout: center
+class: text-center
+
+# Thank You
+
+
