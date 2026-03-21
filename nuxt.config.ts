@@ -8,6 +8,21 @@ export default defineNuxtConfig({
   vite: {
     plugins: [tailwindcss()],
   },
+  fonts: {
+    families: [
+      { name: "Space Grotesk", provider: "google", weights: [400, 500, 600, 700] },
+      { name: "JetBrains Mono", provider: "google", weights: [400, 500, 700] },
+      { name: "Inter", provider: "google", weights: [300, 400, 500, 600] },
+    ],
+  },
+  app: {
+    head: {
+      title: "Talks — GeniusDynamics",
+      meta: [
+        { name: "description", content: "Conference talks and developer presentations by GeniusDynamics" },
+      ],
+    },
+  },
   shadcn: {
     /**
      * Prefix for all the imported component.
