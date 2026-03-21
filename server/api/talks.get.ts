@@ -28,7 +28,7 @@ export default defineEventHandler((event) => {
       background: null,
       slideCount: 0,
       lastUpdated: stat.mtime.toDateString(),
-      buildPath: "",
+      buildPath: `/talks/${talk}`,
     });
   }
   return allTalks;

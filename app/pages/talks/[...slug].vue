@@ -126,7 +126,7 @@ function formatDate(iso: string): string {
         </div>
       </div>
 
-      <!-- Slidev iframe -->
+      <!-- Presentation iframe -->
       <iframe
         v-if="iframeSrc"
         :src="iframeSrc"
