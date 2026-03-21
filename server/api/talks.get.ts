@@ -10,7 +10,11 @@ interface Talk {
   lastUpdated: string;
   buildPath: string;
 }
-const talksDir = resolve(process.cwd(), "public", "talks");
+let talksDir = resolve(process.cwd(), "public/talks");
+
+if (!existsSync(talksDir)) {
+  talksDir = resolve(process.cwd(), ".output/public/talks");
+}
 export default defineEventHandler((event) => {
   const talks = readdirSync(talksDir).filter((name) => {
     const fullPath = resolve(talksDir, name);

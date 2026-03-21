@@ -1,0 +1,14 @@
+.output
+.nuxt
+.nitro
+.data
+.cache
+dist
+node_modules
+.git
+.gitignore
+*.md
+.env*
+.DS_Store
+.fleet
+.idea

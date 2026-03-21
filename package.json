@@ -16,6 +16,7 @@
     "@nuxt/scripts": "0.13.2",
     "@slidev/cli": "^52.14.1",
     "@slidev/theme-bricks": "^0.25.0",
+    "@slidev/theme-seriph": "^0.25.0",
     "@vueuse/core": "^14.2.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
