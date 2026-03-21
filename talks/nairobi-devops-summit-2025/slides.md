@@ -1,5 +1,4 @@
 ---
-theme: default
 background: https://images.unsplash.com/photo-1558494949-ef010cbdcc31?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80
 class: text-center
 highlighter: shiki
@@ -9,6 +8,7 @@ drawings:
 transition: slide-left
 title: Data Sovereignty Through Open Source Infrastructure
 mdc: true
+theme: bricks
 ---
 
 <div class="absolute top-8 left-8 flex items-center gap-3">
