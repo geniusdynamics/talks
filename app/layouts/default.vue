@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const { isDark, toggle } = useDarkMode()
+const { isDark, toggle } = useDarkMode();
 </script>
 
 <template>
@@ -27,9 +27,10 @@ const { isDark, toggle } = useDarkMode()
         "
       />
     </div>
-
-    <!-- Slot for page content (pages own their own header) -->
-    <slot :is-dark="isDark" :toggle-dark="toggle" />
+    <div>
+      <!-- Slot for page content (pages own their own header) -->
+      <slot :is-dark="isDark" :toggle-dark="toggle" />
+    </div>
 
     <!-- Footer -->
     <footer class="border-t border-border/20">
@@ -46,7 +47,7 @@ const { isDark, toggle } = useDarkMode()
         </div>
         <div class="flex items-center gap-4">
           <a
-            href="https://github.com"
+            href="https://github.com/geniusdynamics"
             target="_blank"
             class="text-[11px] text-muted-foreground/30 hover:text-muted-foreground transition-colors font-mono"
           >
